@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--hud:#b9ffd2;--red:#ff4a3a;--ink:#f3f7f8;--dark:#0d2233;--sun:#ff9d2e}
 /* Browser hält selbst schon Abstand zur Kamera (Chrome auf dem iPhone): nicht doppelt einrücken */
 :root.eng{--sl:0px;--sr:0px}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+*{box-sizing:border-box;min-width:0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(--ink);font:500 16px/1.3 "Saira Condensed","Arial Narrow",Arial,sans-serif;touch-action:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 [hidden]{display:none!important}
@@ -29,6 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(
 <canvas id="gl"></canvas>
 <style>
 .scr{position:fixed;left:0;top:0;bottom:0;width:calc(min(46%,430px) + var(--sl));z-index:5;display:flex;flex-direction:column;justify-content:safe center;gap:12px;overflow:auto;background:var(--dark);border-right:10px solid var(--sun);padding:max(14px,env(safe-area-inset-top)) 22px max(14px,env(safe-area-inset-bottom)) calc(22px + var(--sl))}
+.scr,.scr *{touch-action:pan-y}
 .scr h1{margin:0;font:italic 800 clamp(36px,6.4vw,64px)/.95 "Saira Condensed","Arial Narrow",sans-serif}
 .scr p{margin:0;font-size:17px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -387,7 +388,13 @@ const makeSound = C => {
   return S;
 };
 let ac = null, snd = null, low = false, warnT = 0, warnOn = false, mwT = 0, vibT = 0;
-const initAudio = () => { if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = makeSound(ac); showTrieb(); } catch (e) { ac = snd = null; } };
+/* iPhone: ohne das bleibt Web-Ton im Stummmodus still. Ältere Geräte brauchen dafür ein lautloses, laufendes Audio-Element. */
+let stumm = null; const tonFrei = () => { try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } if (!/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+  if (!stumm) { const n = 8000, d = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0))); w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); w(36, 'data'); d.setUint32(40, n, true); for (let i = 0; i < n; i++) d.setUint8(44 + i, 128); stumm = new Audio(URL.createObjectURL(new Blob([d], { type: 'audio/wav' }))); stumm.loop = true; }
+  if (stumm.paused) stumm.play().catch(() => {}); } catch (e) {} };
+/* Nach Anruf, Sperre oder App-Wechsel hält iOS den Ton an: beim nächsten Tippen weiter */
+const tonWach = () => { if (ac && ac.state !== 'running' && !document.hidden) { tonFrei(); ac.resume().catch(() => {}); } }; for (const n of ['touchend', 'click', 'keydown']) addEventListener(n, tonWach, true);
+const initAudio = () => { tonFrei(); if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = makeSound(ac); showTrieb(); } catch (e) { console.error('Ton konnte nicht starten:', e); ac = snd = null; } };
 /* Lautstärke des Fluggeräuschs, Waffen bleiben gleich */
 const TW = [['leise', 1], ['aus', 0], ['laut', 2.4]]; let tw = 0; try { tw = (+localStorage.getItem('nb_trieb') || 0) % 3; } catch (e) {}
 const showTrieb = () => { $('trieb').textContent = 'Fluggeräusch: ' + TW[tw][0]; if (snd) snd.vol = TW[tw][1]; }; showTrieb();
@@ -612,6 +619,9 @@ $('inv').onclick = () => { invert = !invert; try { localStorage.setItem('nb_inv2
 addEventListener('keydown', e => { keys[e.code] = true; if (e.repeat) return; if (e.code === 'KeyR' && running && !paused && modus !== 'ring' && modus !== 'kunst') fireMissile(); if (e.code === 'KeyE') rollHeld = true; if (e.code === 'KeyQ' && modus === 'kunst') rauchWechsel();  if (e.code === 'KeyP' || e.code === 'Escape') setPause(!paused); if (running && ['Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); });
 addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyE') rollHeld = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); }); document.addEventListener('contextmenu', e => e.preventDefault());
+/* iOS beachtet das Zoom-Verbot im Viewport nicht: Doppeltipp und Zwei-Finger-Zoom hier abfangen */
+document.addEventListener('touchstart', e => { if (e.cancelable && !e.target.closest?.('.scr,#bPause')) e.preventDefault(); }, { passive: false });
+for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
 /* Joystick sitzt fest in der Ecke; gemessen wird ab seiner Mitte */
 const zone = $('stickzone'), knob = $('knob'); let sid = null;
 const stick = e => { if (e.pointerId !== sid) return; const r = $('base').getBoundingClientRect(); let x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; const l = Math.hypot(x, y); if (l > 60) { x *= 60 / l; y *= 60 / l; } knob.style.transform = `translate(${x}px,${y}px)`; input.x = x / 60; input.y = -y / 60; };
