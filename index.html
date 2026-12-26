@@ -43,34 +43,54 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--dark);color:var(
 @media(max-height:450px) and (orientation:landscape){.scr{gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom)) calc(14px + var(--sl));border-right-width:6px}.scr h1{font-size:30px}.scr p{font-size:15px;line-height:1.15}.scr p.help{font-size:13px}.row{gap:6px}.scr .btn:not(.haupt),#modi .btn{font-size:14px;padding:0 8px;min-height:40px}.scr .btn.haupt{font-size:20px;padding:0 20px;min-height:40px}#modi{flex-wrap:nowrap}#modi .btn{flex:1 1 auto;white-space:nowrap}}
 #modi .btn[aria-pressed=true],.scr [aria-pressed=true]{background:#f3f7f8;color:#0d2233;border-color:#f3f7f8}.btn:disabled{opacity:.55}
 .karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.karten .btn{font-weight:500;font-size:14px;line-height:1.15;padding:5px 7px;text-align:left}.karten b,#wkarten b{display:block;font-size:16px;font-weight:700}
+.scr h2{margin:6px 0 0;font-size:19px;line-height:1.1}
+.liste{display:grid;gap:6px}.liste .btn{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:500;text-align:left}.liste .btn b{font-weight:700;color:var(--sun);text-align:right}
+#hwerte{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:5px 10px;align-items:center;font-size:14px;line-height:1.1}#hwerte i{height:8px;border-radius:2px;background:#ffffff26;overflow:hidden}#hwerte i::before{content:"";display:block;height:100%;width:var(--w);background:var(--sun);transition:width .25s}#hwerte b{text-align:right;font-variant-numeric:tabular-nums}#hwerte:empty{display:none}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#leiterS,#visier{stroke-linecap:butt}
+/* Startbildschirm: der Jet steht frei in der Mitte, Bedienung oben und unten */
+.scr.lobby{width:auto;right:0;border:0;justify-content:space-between;gap:0;overflow:hidden;pointer-events:none;touch-action:none;padding:max(12px,env(safe-area-inset-top)) max(16px,var(--sr)) max(12px,env(safe-area-inset-bottom)) max(16px,var(--sl));background:linear-gradient(#0d2233c8,#0d223300 36%,#0d223300 50%,#0d2233e8 92%)}
+.lobby button{pointer-events:auto}.lobby button,.lobby button *{touch-action:manipulation}
+.scr.lobby h1{font-size:clamp(38px,6vw,68px);text-shadow:0 2px 14px #0d223399}
+.oben{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.chips{display:flex;gap:8px;flex:none}
+.scr .chip,.scr .btn.chip:not(.haupt){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:6px;border:0;background:#0d2233d0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.chip svg{width:22px;height:22px;flex:none}#kontoC svg{color:var(--sun)}#einstB{padding:0 11px}
+.unten{display:flex;gap:10px;align-items:stretch;justify-content:space-between}
+.lobby #modi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 auto;max-width:920px}
+.scr.lobby #modi .btn{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:2px 8px;align-items:center;white-space:normal;text-align:left;min-height:104px;padding:9px 11px;border:2px solid #0d223300;background:#1b3b52e6;font-size:14px;font-weight:500;line-height:1.15;transition:transform .15s,background .15s}
+#modi svg{width:26px;height:26px;color:var(--sun)}#modi b{font-size:19px;font-weight:700;line-height:1}#modi span{grid-column:1/3;align-self:start}#modi small{grid-column:1/3;font-size:14px;color:#b9cbd6;font-variant-numeric:tabular-nums}
+.scr.lobby #modi [aria-pressed=true]{background:#f3f7f8;color:#0d2233;border-color:var(--sun);transform:translateY(-6px)}#modi [aria-pressed=true] svg{color:#c25a00}#modi [aria-pressed=true] small{color:#41586a}
+.los{display:flex;flex-direction:column;gap:8px;width:clamp(148px,19vw,230px);flex:none}.scr.lobby #hangarB{border:0;background:#1b3b52e6;font-size:14px;font-weight:500;min-height:44px;padding:5px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 8px;text-align:left;line-height:1.1}#hangarB b{font-size:17px}
+.scr.lobby #go{flex:1;min-height:52px;padding:0 12px;font:italic 800 30px/1 "Saira Condensed","Arial Narrow",sans-serif}.scr.lobby #go:disabled{opacity:1;font-size:20px;color:#fff;background:linear-gradient(90deg,#b8650c var(--p,0%),#33485a var(--p,0%))}
+.btn:active{filter:brightness(1.15)}
+@media(max-width:800px){.scr.lobby #modi .btn{padding:9px 8px;gap:2px 6px}#modi svg{width:21px;height:21px}#modi b{font-size:17px;white-space:nowrap}.lobby #modi{gap:6px}.unten{gap:8px}.karten .btn{padding:5px 6px}.karten b{font-size:15px;letter-spacing:-.01em}}
+@media(max-width:700px){.scr.lobby #modi .btn{padding:8px 6px;font-size:13px}#modi svg{width:18px;height:18px}#modi b{font-size:16px}.karten b{font-size:14px}.los{width:132px}}
+@media(max-width:640px){.unten{flex-direction:column}.lobby #modi{grid-template-columns:repeat(2,minmax(0,1fr));flex:none}.los{width:auto}}
+@media(min-height:560px){.scr.lobby{padding-top:24px;padding-bottom:24px}.scr.lobby #modi .btn{min-height:132px;font-size:16px;padding:14px}#modi b{font-size:23px}}
 #wahl{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d2233b8;padding:12px max(14px,var(--sr)) 12px max(14px,var(--sl))}#wahl h2{margin:0;font:italic 800 28px/1 "Saira Condensed",sans-serif;text-align:center}
 #wkarten{display:grid;grid-template-columns:repeat(3,minmax(0,210px));gap:12px}#wkarten .btn{background:var(--dark);border-color:var(--sun);min-height:112px;font-weight:500;font-size:16px;line-height:1.2;padding:12px}#wkarten b{font-size:21px;line-height:1.05;margin-bottom:6px;color:var(--sun)}
 #rot{display:none;position:fixed;inset:0;background:var(--dark);z-index:9;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;padding:30px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 </style>
-<div class="scr" id="start">
-  <h1>Nachbrenner</h1>
-  <div class="row" id="modi"></div>
-  <p id="mdesc"></p>
-  <div class="row"><button class="btn haupt" id="go" disabled>Lädt …</button><button class="btn" id="hangarB">Hangar</button><button class="btn" id="him"></button><button class="btn" id="einstB">Einstellungen</button></div>
-  <p class="help" id="help">Pfeile oder WASD: lenken. Leertaste: Kanone. E halten: Rolle, Q: Rauch (Kunstflug). R: Rakete, sobald das Ziel erfasst ist. F: Täuschkörper (halten wirft laufend). Umschalt: Nachbrenner. P: Pause.</p>
-  <p class="help">Rekord: <span id="best">0</span>. Konto: <span class="konto">0</span> Punkte für den Hangar</p>
+<div class="scr lobby" id="start">
+  <div class="oben"><h1>Nachbrenner</h1><div class="chips"><span class="chip" id="kontoC"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2l1.5 3.2 3.4.4-2.5 2.4.6 3.4-3-1.7-3 1.7.6-3.4-2.5-2.4 3.4-.4z"/></svg><b class="konto">0</b></span><button class="btn chip" id="him"></button><button class="btn chip" id="einstB" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
+  <div class="unten"><div id="modi"></div><div class="los"><button class="btn" id="hangarB"></button><button class="btn haupt" id="go" disabled>Lädt …</button></div></div>
 </div>
 <div class="scr" id="hangar" hidden>
   <h1>Hangar</h1><p>Konto: <b class="konto">0</b> Punkte</p>
-  <div class="row" id="htabs"></div><div class="karten" id="hliste"></div><p id="hinfo"></p>
+  <div class="row" id="htabs"></div><div class="karten" id="hliste"></div><p id="hinfo"></p><div id="hwerte"></div>
   <div class="row"><button class="btn haupt" id="hkauf" hidden></button><button class="btn" id="hzu">Zurück</button></div>
 </div>
 <div class="scr" id="einst" hidden>
   <h1>Einstellungen</h1>
-  <div class="row"><button class="btn" id="steu"></button><button class="btn" id="inv"></button><button class="btn" id="graf"></button><button class="btn" id="trieb"></button><button class="btn" id="ans"></button></div>
-  <p class="help" id="steuT"></p><p class="help">Controller: linker Stick lenkt, A oder RT Kanone, X oder RB Rakete, B oder LB Täuschkörper, LT Nachbrenner, Y Rolle, Start Pause.</p>
+  <div class="liste"><button class="btn" id="steu"></button><button class="btn" id="inv"></button><button class="btn" id="graf"></button><button class="btn" id="trieb"></button><button class="btn" id="ans"></button></div>
+  <p class="help" id="steuT"></p>
   <div class="row"><button class="btn haupt" id="ezu">Fertig</button></div>
+  <h2>So spielst du</h2><p class="help" id="help">Pfeile oder WASD: lenken. Leertaste: Kanone. E halten: Rolle, Q: Rauch (Kunstflug). R: Rakete, sobald das Ziel erfasst ist. F: Täuschkörper (halten wirft laufend). Umschalt: Nachbrenner. P: Pause.</p>
+  <p class="help">Controller: linker Stick lenkt, A oder RT Kanone, X oder RB Rakete, B oder LB Täuschkörper, LT Nachbrenner, Y Rolle, Start Pause.</p>
 </div>
 <div id="wahl" hidden><h2 id="wtitel"></h2><div id="wkarten"></div></div>
 <div class="scr" id="over" hidden>
   <h1 id="ovTitle"></h1><div class="big" id="ovScore">0</div><p id="ovBest"></p>
-  <div class="row"><button class="btn haupt" id="again">Nochmal</button><button class="btn" id="menu">Menü</button></div>
+  <div class="row"><button class="btn haupt" id="again">Nochmal</button><button class="btn" id="ovHangar">Hangar</button><button class="btn" id="menu">Menü</button></div>
 </div>
 <div class="scr" id="pause" hidden>
   <h1>Pause</h1><div class="row"><button class="btn haupt" id="resume">Weiter</button><button class="btn" id="quit">Beenden</button></div>
@@ -154,16 +174,16 @@ const isTouch = matchMedia('(pointer:coarse)').matches;
 if (isTouch) $('help').textContent = 'Links: Joystick zum Lenken. Feuer halten: Kanone. Rakete: bis zu 4 schnell hintereinander, gelenkt sobald das Ziel erfasst ist. Bei Raketenwarnung Täuschkörper werfen und scharf wegdrehen. Nachbrenner halten: schneller. Joystick lange ziehen: Looping.';
 
 /* ---------- Spielmodi ---------- */
-const MODI = { wellen: ['Wellen', 'Gegner kommen in Wellen, jede wird schwerer.'], asse: ['Asse jagen', 'Pro Runde ein einziger, sehr guter Gegner. Er weicht aus und wirft Täuschkörper.'], ring: ['Ringrennen', 'Flieg auf Zeit durch alle Ringe. Dein bester Flug fliegt als Geist mit.'], kunst: ['Kunstflug', '2 Minuten Flugshow: Punkte für Looping, Rolle, Rückenflug, Messerflug und Tiefflug. Tricks hintereinander zählen mehrfach.'] };
+const MODI = { wellen: ['Wellen', 'Immer mehr Gegner', '<path d="M12 3l4 7-4-2-4 2zM6 12l3.5 6L6 16.500l-3.500 1.500zM18 12l3.500 6-3.500-1.500-3.500 1.500z"/>'], asse: ['Asse jagen', 'Duell mit Elitepiloten', '<circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>'], ring: ['Ringrennen', 'Auf Zeit durch 18 Ringe', '<ellipse cx="14" cy="12" rx="5" ry="9"/><path d="M2 12h13M11.500 8.500L15 12l-3.500 3.500"/>'], kunst: ['Kunstflug', 'Tricks in 2 Minuten', '<path d="M2 19c7 0 15-2 15-9a5 5 0 0 0-10 0c0 7 8 9 15 9"/>'] };
 let modus = 'wellen'; try { modus = localStorage.getItem('nb_modus') || 'wellen'; if (!MODI[modus]) modus = 'wellen'; } catch (e) {}
-const bestKey = () => modus === 'wellen' ? 'nb_best' : 'nb_best_' + modus, getBest = () => { try { return +localStorage.getItem(bestKey()) || 0; } catch (e) { return 0; } };
+const bestKey = (m = modus) => m === 'wellen' ? 'nb_best' : 'nb_best_' + m, getBest = m => { try { return +localStorage.getItem(bestKey(m)) || 0; } catch (e) { return 0; } };
 const zeit = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + ',' + Math.floor(t * 10 % 10);
-const showBest = () => { const b = getBest(); $('best').textContent = modus === 'ring' ? (b ? zeit(b) : 'noch keiner') : b; };
-const showModi = () => { $('modi').innerHTML = Object.entries(MODI).map(([k, v]) => `<button class="btn" data-m="${k}" aria-pressed="${k === modus}">${v[0]}</button>`).join(''); $('mdesc').textContent = MODI[modus][1]; showBest(); };
+const showModi = () => { $('modi').innerHTML = Object.entries(MODI).map(([k, v]) => { const b = getBest(k); return `<button class="btn" data-m="${k}" aria-pressed="${k === modus}"><svg viewBox="0 0 24 24">${v[2]}</svg><b>${v[0]}</b><span>${v[1]}</span><small>${b ? (k === 'ring' ? 'Bestzeit ' + zeit(b) : 'Rekord ' + b.toLocaleString('de-DE')) : 'Noch kein Rekord'}</small></button>`; }).join(''); }, showBest = showModi;
+const wert = (id, a, b) => { $(id).innerHTML = `<span>${a}</span><b>${b}</b>`; };
 /* ---------- Rekord und Einstellung ---------- */
 let best = 0, invert = true;
 try { best = +localStorage.getItem('nb_best') || 0; invert = localStorage.getItem('nb_inv2') !== '0'; } catch (e) {}
-const showInv = () => $('inv').textContent = invert ? 'Rauf/runter: invertiert' : 'Rauf/runter: normal';
+const showInv = () => wert('inv', 'Rauf und runter', invert ? 'invertiert' : 'normal');
 const boot = d => { if (d && d.best > best) best = d.best; showModi(); showInv(); };
 window.claude?.hot?.snapshot(() => ({ best }));
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
@@ -616,7 +636,7 @@ const tonWach = () => { if (ac && ac.state !== 'running' && !document.hidden) { 
 const initAudio = () => { tonFrei(); if (ac) return; try { ac = new (window.AudioContext || window.webkitAudioContext)(); snd = makeSound(ac); showTrieb(); } catch (e) { console.error('Ton konnte nicht starten:', e); ac = snd = null; } };
 /* Lautstärke des Fluggeräuschs, Waffen bleiben gleich */
 const TW = [['leise', 1], ['aus', 0], ['laut', 2.4]]; let tw = 0; try { tw = (+localStorage.getItem('nb_trieb') || 0) % 3; } catch (e) {}
-const showTrieb = () => { $('trieb').textContent = 'Fluggeräusch: ' + TW[tw][0]; if (snd) snd.vol = TW[tw][1]; }; showTrieb();
+const showTrieb = () => { wert('trieb', 'Fluggeräusch', TW[tw][0]); if (snd) snd.vol = TW[tw][1]; }; showTrieb();
 $('trieb').onclick = () => { tw = (tw + 1) % 3; try { localStorage.setItem('nb_trieb', tw); } catch (e) {} showTrieb(); };
 const still = () => { snd?.regen(0); $('rand').classList.remove('an'); $('bFlare').classList.remove('jetzt'); if (snd) { snd.fly(0, 0, 0, 0); for (let i = 0; i < 3; i++) snd.foe(i, 0, 0, 1); snd.gun(false); snd.seek(0); } };
 /* Bordcomputer spricht, wenn das Gerät eine deutsche Stimme hat */
@@ -627,7 +647,7 @@ let sagT = 0, stimme = null, ans = 0; try { ans = (+localStorage.getItem('nb_ans
 const findStimme = () => { stimme = null; try { const k = ANS[ans][1]; if (!k) return; const L = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(k)), pre = k === 'de' ? /de[-_]DE/i : /en[-_](US|GB)/i; stimme = L.find(v => pre.test(v.lang) && v.localService) || L.find(v => pre.test(v.lang)) || L[0] || null; } catch (e) {} };
 try { findStimme(); speechSynthesis.addEventListener?.('voiceschanged', findStimme); } catch (e) {}
 const sag = k => { try { const t = ANS[ans][2]?.[k]; if (!t || !stimme || time < sagT || !window.speechSynthesis) return; sagT = time + 3; const u = new SpeechSynthesisUtterance(t); u.voice = stimme; u.lang = stimme.lang; u.rate = 1.05; u.pitch = .95; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
-const showAns = () => $('ans').textContent = 'Ansage: ' + ANS[ans][0]; showAns();
+const showAns = () => wert('ans', 'Ansage', ANS[ans][0]); showAns();
 $('ans').onclick = () => { ans = (ans + 1) % 3; try { localStorage.setItem('nb_ans3', ans); } catch (e) {} showAns(); findStimme(); const t0 = time; sagT = 0; time = 1e9; sag('warn'); time = t0; sagT = 0; };
 /* Wie laut und von welcher Seite: gemessen an der Kamera, also auch im Looping richtig */
 const CR = new V; const hoer = p => { const d = p.distanceTo(me.pos); CR.set(1, 0, 0).applyQuaternion(camera.quaternion); const x = p.x - camera.position.x, y = p.y - camera.position.y, z = p.z - camera.position.z, L = Math.hypot(x, y, z) || 1; return [clamp(1 - d / 1100, .06, 1), clamp((x * CR.x + y * CR.y + z * CR.z) / L, -1, 1) * .95]; };
@@ -787,9 +807,10 @@ const welt = c => { const C = c.position; sea.position.set(C.x, 0, C.z);
     for (const k of o.kacheln) { const D = Math.hypot(x + k.x, C.y - k.y, z + k.z), n = D < 620 * sicht, f = !n && D < 3000 * sicht; for (const m of k.fern) m.visible = f; for (const m of k.nah) m.visible = n || f && k.fern.includes(m); } }
   for (const s of SHIPS) s.g.position.set(C.x + near(s.x - C.x), 0, C.z + near(s.z - C.z)); };
 /* ---------- Kamera ---------- */
+let dreh = 0, dX = null; $('gl').addEventListener('pointerdown', e => { if (!running) { dX = e.clientX; $('gl').setPointerCapture(e.pointerId); } }); $('gl').addEventListener('pointermove', e => { if (dX === null || running) return; dreh -= (e.clientX - dX) * .009; dX = e.clientX; }); for (const n of ['pointerup', 'pointercancel']) $('gl').addEventListener(n, () => dX = null);
 let fov = 62, camR = 0, camSnap = 1; const camQ = new T.Quaternion, CO = new V, CU = new V;
 const watch = dt => { const c = camera;
-  if (!running) { const w = innerWidth > innerHeight, a = time * .16 + 2.35, D = w ? 19 : 25; c.position.set(me.pos.x + Math.sin(a) * D, me.pos.y + 3.5 + Math.sin(time * .23) * 3, me.pos.z + Math.cos(a) * D); c.up.set(0, 1, 0); c.lookAt(me.pos); const pw = document.querySelector('.scr:not([hidden])')?.offsetWidth || 0; if (w) c.setViewOffset(innerWidth, innerHeight, -pw / 2, 0, innerWidth, innerHeight); fov = 50; }
+  if (!running) { const w = innerWidth > innerHeight, a = time * .16 + 2.35 + dreh, D = w ? 19 : 25; c.position.set(me.pos.x + Math.sin(a) * D, me.pos.y + 3.5 + Math.sin(time * .23) * 3, me.pos.z + Math.cos(a) * D); c.up.set(0, 1, 0); c.lookAt(me.pos); const lob = !$('start').hidden, pw = lob ? 0 : document.querySelector('.scr:not([hidden])')?.offsetWidth || 0; if (w) c.setViewOffset(innerWidth, innerHeight, -pw / 2, lob ? innerHeight * .09 : 0, innerWidth, innerHeight); fov = 50; }
   else { if (c.view && c.view.enabled) c.clearViewOffset(); if (camSnap) { camQ.copy(me.q); camSnap = 0; } camQ.slerp(me.q, 1 - Math.exp(-5 * dt)); camR += (me.roll * .38 - camR) * (1 - Math.exp(-4 * dt));
     const D = 19 + (me.speed - 100) * .07; CO.set(0, 4.6, D).applyQuaternion(camQ); CU.set(0, 1, 0).applyQuaternion(camQ); const f = new V(0, 0, -1).applyQuaternion(camQ);
     c.position.copy(me.pos).add(CO); c.position.y = Math.max(c.position.y, ground(c.position.x, c.position.z) + 3, 2.5); shake *= Math.exp(-4 * dt); const s = shake * .5 + me.b * .035; c.position.x += Math.sin(time * 71) * s; c.position.y += Math.sin(time * 83) * s;
@@ -845,26 +866,27 @@ const VERB = [['Panzerplatten', '+30 Panzerung, sofort repariert', s => { s.hp +
 /* Himmel: fest gewählt oder wechselnd, dann in jeder Welle anders */
 const LAGEN = Object.keys(WETTER), HIM = ['wechselnd', ...LAGEN]; let him = lies('nb_himmel', 'wechselnd'); if (!HIM.includes(him)) him = 'wechselnd';
 const himmelFuer = w => wetter(him !== 'wechselnd' ? him : modus === 'wellen' || modus === 'asse' ? LAGEN[(w - 1) % LAGEN.length] : LAGEN[Math.floor(Math.random() * LAGEN.length)]);
-const showHim = () => { $('him').textContent = 'Himmel: ' + (him === 'wechselnd' ? him : WETTER[him].n); }; $('him').onclick = () => { him = HIM[(HIM.indexOf(him) + 1) % HIM.length]; merk('nb_himmel', him); showHim(); if (ready) wetter(him === 'wechselnd' ? 'tag' : him); };
+const HZ_ = { wechselnd: '<path d="M4 9h12l-3-3M20 15H8l3 3"/>', tag: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>', abend: '<path d="M7 16a5 5 0 0 1 10 0M3 16h18M7 20h10M12 5v3M5 9l1.500 1.500M19 9l-1.500 1.500"/>', nacht: '<path d="M19 14.500A8 8 0 0 1 9.500 5a7.500 7.500 0 1 0 9.500 9.500z"/>', regen: '<path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500A3.300 3.300 0 0 1 17 14zM8 17l-1 3M12.500 17l-1 3M17 17l-1 3"/>', sturm: '<path d="M7 13a4 4 0 0 1 .5-8A5 5 0 0 1 17 6.500 3.300 3.300 0 0 1 17 13M13 10l-3 5h4l-3 6"/>' };
+const showHim = () => { const n = him === 'wechselnd' ? 'Wechselnd' : WETTER[him].n; $('him').innerHTML = `<svg viewBox="0 0 24 24">${HZ_[him]}</svg>${n}`; $('him').setAttribute('aria-label', 'Himmel: ' + n); }; $('him').onclick = () => { him = HIM[(HIM.indexOf(him) + 1) % HIM.length]; merk('nb_himmel', him); showHim(); if (ready) wetter(him === 'wechselnd' ? 'tag' : him); };
 let wahlAn = false; const verbWahl = () => { wahlAn = true; paused = true; still(); input.fire = input.boost = input.flare = false; const L = VERB.filter(v => v[0] !== 'Generalüberholung' || me.hp < me.st.hp * .6), W = []; while (W.length < 3) W.push(...L.splice(Math.floor(Math.random() * L.length), 1));
   $('wkarten').innerHTML = W.map((v, i) => `<button class="btn" data-w="${i}" disabled><b>${v[0]}</b>${v[1]}</button>`).join(''); $('wtitel').textContent = (modus === 'asse' ? 'Ass ' : 'Welle ') + wave + ' geschafft! Wähle eine Verbesserung'; $('wahl').hidden = false;
   requestAnimationFrame(() => himmelFuer(wave + 1)); setTimeout(() => $('wkarten').querySelectorAll('button').forEach(b => { b.disabled = false; b.onclick = () => { if (!wahlAn) return; wahlAn = false; W[b.dataset.w][2](me.st); $('wahl').hidden = true; paused = false; snd?.regen(WETTER[lage].regen || 0); (modus === 'asse' ? spawnAce : spawnWave)(); }; }), 450); };
 const zahl = n => Math.round(n).toLocaleString('de-DE'); let htab = 'jet', probe = null;
-const showKonto = () => { for (const e of document.querySelectorAll('.konto')) e.textContent = zahl(konto); };
+const showKonto = () => { $('hangarB').innerHTML = `<span>Hangar</span><b>${HANGAR.jet.w[wahl.jet][0]}</b>`; for (const e of document.querySelectorAll('.konto')) e.textContent = zahl(konto); };
 const showHangar = () => { showKonto(); $('htabs').innerHTML = Object.entries(HANGAR).map(([k, v]) => `<button class="btn" data-t="${k}" aria-pressed="${k === htab}">${v.n}</button>`).join(''); const H = HANGAR[htab].w, a = probe || wahl[htab];
   $('hliste').innerHTML = Object.entries(H).map(([k, v]) => `<button class="btn" data-k="${k}" aria-pressed="${k === a}"><b>${v[0]}</b>${k === wahl[htab] ? 'Gewählt' : hat(htab, k) ? 'Gehört dir' : zahl(v[1]) + ' Punkte'}</button>`).join('');
-  const v = H[a], j = JETS[a], b = $('hkauf'); $('hinfo').textContent = v[2] + (htab === 'jet' ? ` Tempo ${Math.round(j.tempo * 100)}, Wendigkeit ${Math.round(j.wend * 100)}, Panzerung ${j.hp}, Raketen ${j.ammo}.` : ''); b.hidden = hat(htab, a); b.disabled = konto < v[1]; b.textContent = konto < v[1] ? `Noch ${zahl(v[1] - konto)} Punkte` : `Kaufen: ${zahl(v[1])}`; zeigJet(htab === 'jet' ? a : wahl.jet, htab === 'lack' ? a : wahl.lack); };
+  const v = H[a], j = JETS[a], b = $('hkauf'); $('hinfo').textContent = v[2]; $('hwerte').innerHTML = htab === 'jet' ? [['Tempo', Math.round(j.tempo * 100), 125], ['Wendigkeit', Math.round(j.wend * 100), 130], ['Panzerung', j.hp, 150], ['Raketen', j.ammo, 7]].map(([n, w, m]) => `<span>${n}</span><i style="--w:${w / m * 100}%"></i><b>${w}</b>`).join('') : ''; b.hidden = hat(htab, a); b.disabled = konto < v[1]; b.textContent = konto < v[1] ? `Noch ${zahl(v[1] - konto)} Punkte` : `Kaufen: ${zahl(v[1])}`; zeigJet(htab === 'jet' ? a : wahl.jet, htab === 'lack' ? a : wahl.lack); };
 $('htabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { htab = b.dataset.t; probe = null; showHangar(); } };
 $('hliste').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; probe = b.dataset.k; if (hat(htab, probe)) { wahl[htab] = probe; merk('nb_wahl', wahl); } showHangar(); };
 $('hkauf').onclick = () => { const v = HANGAR[htab].w[probe]; if (!v || hat(htab, probe) || konto < v[1]) return; konto -= v[1]; frei[htab + '_' + probe] = 1; wahl[htab] = probe; merk('nb_konto', konto); merk('nb_frei', frei); merk('nb_wahl', wahl); showHangar(); };
-const blatt = (a, z) => { $(a).hidden = true; $(z).hidden = false; }; $('hangarB').onclick = () => { probe = null; blatt('start', 'hangar'); showHangar(); }; $('hzu').onclick = () => { probe = null; zeigJet(wahl.jet, wahl.lack); showKonto(); blatt('hangar', 'start'); }; $('einstB').onclick = () => blatt('start', 'einst'); $('ezu').onclick = () => blatt('einst', 'start');
+const blatt = (a, z) => { $(a).hidden = true; $(z).hidden = false; }; $('hangarB').onclick = () => { probe = null; blatt('start', 'hangar'); showHangar(); }; $('hzu').onclick = () => { probe = null; zeigJet(wahl.jet, wahl.lack); showKonto(); blatt('hangar', 'start'); }; $('ovHangar').onclick = () => { probe = null; blatt('over', 'hangar'); showHangar(); }; $('einstB').onclick = () => blatt('start', 'einst'); $('ezu').onclick = () => blatt('einst', 'start');
 /* ---------- Grafikstufen ---------- */
 const GRAF = [['automatisch', 2, 1, 1, 1], ['hoch', 2, 1, 1, 1], ['mittel', 1.5, .75, 1, .8], ['niedrig', 1, .5, 0, .5]]; let graf = +lies('nb_grafik', 0) || 0; if (!GRAF[graf]) graf = 0;
-const setGraf = () => { const G = GRAF[graf]; $('graf').textContent = 'Grafik: ' + G[0]; pr = Math.min(PR, G[1]); sicht = G[2]; sun.castShadow = !!G[3]; fxK = G[4]; slow = .016; size(); }; $('graf').onclick = () => { graf = (graf + 1) % GRAF.length; merk('nb_grafik', graf); setGraf(); };
+const setGraf = () => { const G = GRAF[graf]; wert('graf', 'Grafik', G[0]); pr = Math.min(PR, G[1]); sicht = G[2]; sun.castShadow = !!G[3]; fxK = G[4]; slow = .016; size(); }; $('graf').onclick = () => { graf = (graf + 1) % GRAF.length; merk('nb_grafik', graf); setGraf(); };
 /* ---------- Neigung ---------- */
 let neig = lies('nb_neigung', false) === true, nAn = false, nNull = null, nDa = false; const nW = { x: 0, y: 0 };
 const neigEv = e => { if (e.beta === null || e.gamma === null) return; nDa = true; const b = e.beta / 57.296, g = e.gamma / 57.296, x = -Math.cos(b) * Math.sin(g), y = Math.sin(b), z = Math.cos(b) * Math.cos(g), a = (screen.orientation?.angle ?? window.orientation ?? 0) / 57.296, sx = x * Math.cos(a) - y * Math.sin(a), sy = x * Math.sin(a) + y * Math.cos(a), w = Math.atan2(sy, z); if (nNull === null) nNull = w; const t = v => Math.abs(v) < .1 ? 0 : clamp((v - Math.sign(v) * .1) / .9, -1, 1); nW.x = t(-Math.asin(clamp(sx, -1, 1)) / .44); nW.y = t(wrap(nNull - w) / .36); };
-const showSteu = t => { $('steu').textContent = 'Steuerung: ' + (neig ? 'Neigung' : 'Joystick'); $('steuT').textContent = t || (neig ? 'Kipp das Handy zum Lenken. Die Haltung beim Start gilt als geradeaus. Der Joystick geht weiterhin.' : 'Ein Controller (Bluetooth) wird automatisch erkannt.'); $('base').style.opacity = neig ? .35 : ''; };
+const showSteu = t => { wert('steu', 'Steuerung', neig ? 'Neigung' : 'Joystick'); $('steuT').textContent = t || (neig ? 'Kipp das Handy zum Lenken. Die Haltung beim Start gilt als geradeaus. Der Joystick geht weiterhin.' : 'Ein Controller (Bluetooth) wird automatisch erkannt.'); $('base').style.opacity = neig ? .35 : ''; };
 const neigStart = async () => { if (nAn) return true; const D = window.DeviceOrientationEvent; if (!D) return false; try { if (D.requestPermission && await D.requestPermission() !== 'granted') return false; } catch (e) { return false; } addEventListener('deviceorientation', neigEv); nAn = true; return true; };
 $('steu').onclick = async () => { if (neig) { neig = false; nW.x = nW.y = 0; } else { neig = await neigStart(); if (!neig) { showSteu('Der Browser hat die Neigung nicht freigegeben. Lade die Seite neu und erlaube den Zugriff auf Bewegung.'); return; } } merk('nb_neigung', neig); showSteu(); };
 /* ---------- Controller ---------- */
@@ -907,7 +929,7 @@ $('menu').onclick = () => { $('over').hidden = true; $('start').hidden = false; 
 
 /* Welt nach und nach aufbauen, damit das Menü sofort da ist */
 setGraf(); place(); zeigJet(wahl.jet, wahl.lack); showHim(); showSteu(); showKonto(); let bi = 0;
-const build = () => { if (bi < ISL.length) { const o = ISL[bi++]; buildIsle(o); depthOf(o); $('go').textContent = 'Lädt ' + Math.round(bi / ISL.length * 100) + ' %'; setTimeout(build, 0); return; } depthT.needsUpdate = true; ship(1, 620, -350, 2.6); ship(0, 800, -560, 2.6); ship(0, 380, -640, 2.6); ready = true; if (him !== 'wechselnd') wetter(him); $('go').textContent = 'Start'; $('go').disabled = false; };
+const build = () => { if (bi < ISL.length) { const o = ISL[bi++]; buildIsle(o); depthOf(o); { const p = Math.round(bi / ISL.length * 100) + '%'; $('go').textContent = 'Lädt ' + p.replace('%', ' %'); $('go').style.setProperty('--p', p); } setTimeout(build, 0); return; } depthT.needsUpdate = true; ship(1, 620, -350, 2.6); ship(0, 800, -560, 2.6); ship(0, 380, -640, 2.6); ready = true; if (him !== 'wechselnd') wetter(him); $('go').textContent = 'Start'; $('go').disabled = false; };
 requestAnimationFrame(t => { last = t; loop(t); setTimeout(build, 0); });
 }
 </script>
