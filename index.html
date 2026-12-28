@@ -109,7 +109,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 </div>
 <div class="scr" id="einst" hidden>
   <h1>Einstellungen</h1>
-  <div class="liste"><button class="btn" id="steu"></button><button class="btn" id="inv"></button><button class="btn" id="graf"></button><button class="btn" id="trefB"></button><button class="btn" id="trieb"></button><button class="btn" id="ans"></button><button class="btn" id="inst" hidden></button></div>
+  <div class="liste"><button class="btn" id="steu"></button><button class="btn" id="inv"></button><button class="btn" id="graf"></button><button class="btn" id="trefB"></button><button class="btn" id="trieb"></button><button class="btn" id="musB"></button><button class="btn" id="ans"></button><button class="btn" id="inst" hidden></button></div>
   <p class="help" id="steuT"></p>
   <div class="row"><button class="btn haupt" id="ezu">Fertig</button></div>
   <h2>So spielst du</h2><p class="help" id="help">Pfeile oder WASD: lenken. Leertaste: Kanone. E halten: Rolle, Q: Rauch (Kunstflug). R: Rakete, sobald das Ziel erfasst ist. F: Täuschkörper (halten wirft laufend). Umschalt: Nachbrenner. P: Pause.</p>
@@ -832,7 +832,23 @@ let sagT = 0, stimme = null, ans = 0; try { ans = (+localStorage.getItem('nb_ans
 const findStimme = () => { stimme = null; try { const k = ANS[ans][1]; if (!k) return; const L = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(k)), pre = k === 'de' ? /de[-_]DE/i : /en[-_](US|GB)/i; stimme = L.find(v => pre.test(v.lang) && v.localService) || L.find(v => pre.test(v.lang)) || L[0] || null; } catch (e) {} };
 try { findStimme(); speechSynthesis.addEventListener?.('voiceschanged', findStimme); } catch (e) {}
 const sag = k => { try { const t = ANS[ans][2]?.[k]; if (!t || !stimme || time < sagT || !window.speechSynthesis) return; sagT = time + 3; const u = new SpeechSynthesisUtterance(t); u.voice = stimme; u.lang = stimme.lang; u.rate = 1.05; u.pitch = .95; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
+/* ---------- Musik ----------
+   Zwei eigene Stücke als kleine Dateien (Partitur: musik/komposition.js), das kostet im Flug keine Rechenzeit.
+   Menü: ruhig und melodisch, d-Moll. Im Spiel: vier Ebenen in e-Moll, die je nach Lage lauter und leiser werden. */
+const lies_ = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : clamp(+v || 0, 0, 2); } catch (e) { return d; } };
+const MUS = ['an', 'leise', 'aus'], MUSV = [1, .5, 0]; let mus = 0, muB = {}, muBus = null, muLauf = null, muT = 0, muBau = false, muPause = 0;
+const MUL = { menue: 64 * 60 / 84, a: 64 * 60 / 112, b: 64 * 60 / 112, c: 64 * 60 / 112, d: 64 * 60 / 112 };
+/* Dateien enthalten etwas mehr als eine Schleife. Geschleift wird genau eine Länge ab .2 s, das ist an jeder Stelle nahtlos */
+const musikBau = async () => { if (muBau || !ac || mus === 2) return; muBau = true; for (const k of ['menue', 'a', 'b', 'c', 'd']) { try { const r = await fetch(`musik/${k}.mp3`); if (!r.ok) throw r.status; const d = await r.arrayBuffer(); muB[k] = await new Promise((ja, nein) => { const p = ac.decodeAudioData(d, ja, nein); p?.catch?.(nein); }); } catch (e) { muBau = k === 'menue' ? false : muBau; if (k === 'menue') { muPause = 20; return; } } await new Promise(r => setTimeout(r, 120)); } };
+const musikStart = (art, K) => { const t = ac.currentTime + .08, T = {}; for (const k of K) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = muB[k]; s.loop = true; s.loopStart = .2; s.loopEnd = .2 + MUL[k]; g.gain.value = 0; s.connect(g); g.connect(muBus); s.start(t, .2); T[k] = { s, g }; } return muLauf = { art, T }; }, musikStopp = (t = .5) => { if (!muLauf) return; for (const { s, g } of Object.values(muLauf.T)) { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(0, ac.currentTime, t); s.stop(ac.currentTime + t * 6); } muLauf = null; };
+/* Viermal je Sekunde: welches Stück, welche Ebenen */
+const musikTick = () => { if (!ac || ac.state !== 'running') return; if (mus === 2) { musikStopp(.2); return; } if (!muBus) { muBus = ac.createGain(); muBus.gain.value = 0; muBus.connect(ac.destination); } if (muPause > 0) muPause--; else musikBau();
+  const art = running ? 'spiel' : 'menue', da = art === 'spiel' ? muB.a && muB.b && muB.c && muB.d : muB.menue; if (muLauf && muLauf.art !== art) musikStopp(art === 'spiel' ? .35 : .6); if (!muLauf) { if (!da) return; musikStart(art, art === 'spiel' ? ['a', 'b', 'c', 'd'] : ['menue']); }
+  const t = ac.currentTime, boss = running && ziele.some(z => z.boss), rak = running && !!me.bed, nah = running && alle().some(e => e.pos.distanceTo(me.pos) < 1100), i = boss ? 1 : rak ? .75 : nah ? .5 : .15, Z = art === 'menue' ? { menue: 1 } : { a: 1, b: .45 + .45 * i, c: ss(.25, .55, i) * .85, d: ss(.6, .95, i) };
+  muBus.gain.setTargetAtTime(MUSV[mus] * (art === 'menue' ? .32 : .14) * (paused ? .5 : 1), t, .25); for (const k in muLauf.T) muLauf.T[k].g.gain.setTargetAtTime(Z[k], t, art === 'menue' ? .7 : k === 'd' ? .8 : 1.4); };
+setInterval(musikTick, 250);
 const showAns = () => wert('ans', 'Ansage', ANS[ans][0]); showAns();
+mus = lies_('nb_musik', 0); const showMus = () => wert('musB', 'Musik', MUS[mus]); showMus(); $('musB').onclick = () => { mus = (mus + 1) % 3; try { localStorage.setItem('nb_musik', mus); } catch (e) {} showMus(); initAudio(); ac?.resume?.(); if (mus < 2 && muBus) musikTick(); };
 $('ans').onclick = () => { ans = (ans + 1) % 3; try { localStorage.setItem('nb_ans3', ans); } catch (e) {} showAns(); findStimme(); const t0 = time; sagT = 0; time = 1e9; sag('warn'); time = t0; sagT = 0; };
 /* Wie laut und von welcher Seite: gemessen an der Kamera, also auch im Looping richtig */
 const CR = new V; const hoer = p => { const d = p.distanceTo(me.pos); CR.set(1, 0, 0).applyQuaternion(camera.quaternion); const x = p.x - camera.position.x, y = p.y - camera.position.y, z = p.z - camera.position.z, L = Math.hypot(x, y, z) || 1; return [clamp(1 - d / 1100, .06, 1), clamp((x * CR.x + y * CR.y + z * CR.z) / L, -1, 1) * .95]; };
@@ -1610,7 +1626,7 @@ $('go').onclick = start; $('again').onclick = start; $('resume').onclick = () =>
 $('inv').onclick = () => { invert = !invert; try { localStorage.setItem('nb_inv2', invert ? '1' : '0'); } catch (e) {} showInv(); };
 addEventListener('keydown', e => { keys[e.code] = true; if (e.repeat) return; if (e.code === 'KeyR' && running && !paused && modus !== 'ring' && modus !== 'kunst') fireMissile(); if (e.code === 'KeyE') rollHeld = true; if (e.code === 'KeyQ' && modus === 'kunst') rauchWechsel();  if (e.code === 'KeyP' || e.code === 'Escape') setPause(!paused); if (running && ['Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); });
 addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyE') rollHeld = false; }); addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); }); document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (document.hidden) { setPause(true); ac?.suspend?.().catch?.(() => {}); } else tonWach(); }); document.addEventListener('contextmenu', e => e.preventDefault());
 /* iOS beachtet das Zoom-Verbot im Viewport nicht: Doppeltipp und Zwei-Finger-Zoom hier abfangen */
 document.addEventListener('touchstart', e => { if (e.cancelable && !e.target.closest?.('.scr,#wahl,#bPause')) e.preventDefault(); }, { passive: false });
 for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
